@@ -1,7 +1,7 @@
 ####  Setting up OVS bridge
 
-	1. alias vc=ovs-vsctl"
-	2. vs add-br sum-br
+	1. alias vc="ovs-vsctl"
+	2. vc add-br sum-br
 	3. ip link set sum-br up
 	4. cp arp-net.xml sum-net.xml
 
@@ -20,7 +20,7 @@
 
 	Note : net-start takes file name without xml as argument
 	===========================================================================
-	8. root@bn20-210:/etc/libvirt/qemu/networks# ovs-vsctl show
+	8. root@bn20-210:/etc/libvirt/qemu/networks# vc show
 	33773424-4ae2-405c-b5da-57da0b4607af
 		Bridge arp-br
 			Port arp-br
