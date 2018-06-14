@@ -58,19 +58,18 @@ A file sumit-vm.xml is created in /etc/libvirt/qemu. The network part of file lo
 
 Currenlt, this VM has a interface connected to sum-ovs bridge. We can created other interface and connect it to other bridges as well. Add another network in sum-vm.xml 
 
-	root@bn20-24:/etc/libvirt/qemu# virsh define sumit-vm.xml
-	Domain sumit-vm defined from sumit-vm.xml
-
-	root@bn20-24:/etc/libvirt/qemu# virsh start sumit-vm
-	Domain sumit-vm started
-
-
     <interface type='network'>
        <mac address='52:54:00:a0:19:c7'/>
        <source network='sum-ovs1'/>
        <model type='virtio'/>
        <address type='pci' domain='0x0000' bus='0x00' slot='0x09' function='0x0'/>
     </interface>
+
+	root@bn20-24:/etc/libvirt/qemu# virsh define sumit-vm.xml
+	Domain sumit-vm defined from sumit-vm.xml
+
+	root@bn20-24:/etc/libvirt/qemu# virsh start sumit-vm
+	Domain sumit-vm started
 
 	root@bn20-24:/etc/libvirt/qemu# virsh domiflist sumit-vm
 	Interface  Type       Source     Model       MAC
