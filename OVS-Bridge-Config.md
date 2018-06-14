@@ -41,7 +41,44 @@
 #### Command to create a VM 
 	sudo virt-install -n sumit_vm -r 512 --vcpu=1 --disk path=/var/lib/libvirt/images/sumit_vm.img,size=16 --network network=sum-br -c /home/asakhuj/CentOS-7-x86_64-Minimal-1708.iso -v    
 
-Note : network is sum-br here which makes sure that this vm is connected to sum-br ovs bridge
+Note : network is sum-br here which makes sure that this vm is connected to sum-br ovs bridge.
+A file sumit-vm.xml is created in /etc/libvirt/qemu. The network part of file looks like below:    
+
+    <interface type='network'>
+        <mac address='52:54:00:a0:19:b7'/>
+        <source network='sum-ovs'/>
+        <model type='virtio'/>
+        <address type='pci' domain='0x0000' bus='0x00' slot='0x03' function='0x0'/>
+    </interface>
+
+	root@bn20-24:/etc/libvirt/qemu# virsh domiflist sumit-vm
+	Interface  Type       Source     Model       MAC
+	-------------------------------------------------------
+	vnet1      bridge     sum-ovs    virtio      52:54:00:a0:19:b7
+
+Currenlt, this VM has a interface connected to sum-ovs bridge. We can created other interface and connect it to other bridges as well. Add another network in sum-vm.xml 
+
+	root@bn20-24:/etc/libvirt/qemu# virsh define sumit-vm.xml
+	Domain sumit-vm defined from sumit-vm.xml
+
+	root@bn20-24:/etc/libvirt/qemu# virsh start sumit-vm
+	Domain sumit-vm started
+
+
+    <interface type='network'>
+       <mac address='52:54:00:a0:19:c7'/>
+       <source network='sum-ovs1'/>
+       <model type='virtio'/>
+       <address type='pci' domain='0x0000' bus='0x00' slot='0x09' function='0x0'/>
+    </interface>
+
+	root@bn20-24:/etc/libvirt/qemu# virsh domiflist sumit-vm
+	Interface  Type       Source     Model       MAC
+	-------------------------------------------------------
+	vnet1      bridge     sum-ovs    virtio      52:54:00:a0:19:b7
+	vnet4      bridge     sum-ovs1   virtio      52:54:00:a0:19:c7
+
+
 
 	=========== Assign IP address to VM and OVS ===========
 	OVS : ip addr add 10.0.0.1/24 dev sum-br 
