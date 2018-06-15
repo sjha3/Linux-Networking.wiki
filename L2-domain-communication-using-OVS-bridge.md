@@ -109,4 +109,12 @@ NOTE : Before starting the ping, no packets were seen at sum-br. After starting 
 	08:40:07.823931 IP 10.0.0.1.37430 > 10.0.0.2.22: Flags [P.], seq 188:224, ack 197, win 391, options [nop,nop,TS val 197363448 ecr 531145], length 36
 08:40:07.824738 IP 10.0.0.2.22 > 1
 
-These are TCP and SSH packets as seen on wireshark. Why ??
+These are TCP and SSH packets as seen on wireshark. Why ?? (Maybe due to some VCL setting)
+
+#### Flow hit at OVS
+	root@bn20-210:/etc/libvirt/qemu# ovs-appctl bridge/dump-flows sum-br
+	duration=729430s, n_packets=4872, n_bytes=439451, priority=0,actions=NORMAL
+	table_id=254, duration=729430s, n_packets=0, n_bytes=0, priority=2,recirc_id=0,actions=drop
+	table_id=254, duration=729430s, n_packets=0, n_bytes=0, priority=0,reg0=0x1,actions=controller(reason=no_match)
+	table_id=254, duration=729430s, n_packets=0, n_bytes=0, priority=0,reg0=0x2,actions=drop
+	table_id=254, duration=729430s, n_packets=0, n_bytes=0, priority=0,reg0=0x3,actions=drop
